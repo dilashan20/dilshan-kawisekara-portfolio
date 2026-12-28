@@ -172,9 +172,35 @@ body{background:radial-gradient(560px circle at var(--spot-x,50%) var(--spot-y,2
 @media(hover:hover) and (pointer:fine){body{--spot-x:50%;--spot-y:24%}}
 @media(max-width:700px){body{background:#080808}}
 @media(prefers-reduced-motion:reduce){.project .art:after,.category-heading h3:after{transition:none}#scroll-progress{display:none}}
+ 
+/* MAGNETIC INTERACTION + REFINED 3D PROJECT TILT */
+.magnetic{will-change:transform;transition:transform .22s cubic-bezier(.2,.75,.25,1),box-shadow .25s ease}
+@media(hover:hover) and (pointer:fine){
+.project:not(.short-movie-card) .art{transform-style:preserve-3d;will-change:transform}
+}
+.project-tilt-active .art{transition:transform .12s ease-out!important}
+.project-tilt-active .art:after{opacity:.9}
+@media(hover:none),(pointer:coarse){.magnetic{transform:none!important}}
+/* CINEMATIC FIRST-VISIT INTRO */
+#cinematic-intro{position:fixed;inset:0;z-index:100001;display:grid;place-items:center;background:#080808;opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease}
+#cinematic-intro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+#cinematic-intro .intro-mark{position:relative;font:600 clamp(44px,10vw,88px)/1 var(--display);letter-spacing:.08em;color:#f5eeee;text-shadow:0 0 24px rgba(215,25,45,.35);animation:introRise .8s cubic-bezier(.2,.8,.2,1) both}
+#cinematic-intro .intro-mark span{color:#ff4058}
+#cinematic-intro .intro-line{position:absolute;left:50%;bottom:-18px;width:0;height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#ff4058,transparent);animation:introLine .65s .25s ease forwards}
+@keyframes introRise{from{opacity:0;transform:translateY(16px);letter-spacing:.18em}to{opacity:1;transform:translateY(0);letter-spacing:.08em}}
+@keyframes introLine{to{width:100%}}
+/* PROJECT IMAGE VIEWER CONTROLS */
+.modal-gallery{position:relative}
+.modal-gallery img{cursor:zoom-in;transition:transform .3s ease,filter .3s ease}
+.modal-gallery img.is-zoomed{cursor:zoom-out;transform:scale(1.35);position:relative;z-index:3}
+.viewer-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 4px}
+.viewer-controls button{min-width:42px;height:38px;border:1px solid rgba(255,70,90,.48);border-radius:11px;background:rgba(215,25,45,.12);color:#fff;font:12px var(--mono);cursor:pointer;transition:background .2s ease,box-shadow .2s ease}
+.viewer-controls button:hover{background:rgba(215,25,45,.3);box-shadow:0 0 16px rgba(215,25,45,.22)}
+#viewerCount{min-width:58px;text-align:center;color:#aaa;font:10px var(--mono);letter-spacing:.08em}
+@media(prefers-reduced-motion:reduce){#cinematic-intro,#cinematic-intro .intro-mark,.magnetic,.project .art{animation:none!important;transition:none!important}.project-tilt-active .art{transition:none!important}}
 </style>
 </head>
-<body><div id="cursor-glow" aria-hidden="true"></div><div id="scroll-progress" aria-hidden="true"><span></span></div><div class="topline"></div>
+<body><div id="cinematic-intro" aria-hidden="true"><div class="intro-mark">D<span>.</span><i class="intro-line"></i></div></div><div id="cursor-glow" aria-hidden="true"></div><div id="scroll-progress" aria-hidden="true"><span></span></div><div class="topline"></div>
 <header class="wrap"><a class="logo" href="#home">DILSHAN KAWISEKARA<span>.</span></a><nav id="nav"><a href="#work">Selected work</a><a href="#about">Education & skills</a><a href="#contact">Contact</a></nav><a class="navcta" href="#contact">Available for freelance ↗</a><button class="mobile-menu" id="menu" aria-label="Open navigation">☰</button></header>
 <main id="home">
 <section class="hero wrap"><div class="hero-top"><div><strong>Graphic Designer</strong><br>Creative Visuals / Sri Lanka</div><div>AVAILABLE FOR FREELANCE <strong>✦</strong></div></div>
@@ -200,7 +226,7 @@ body{background:radial-gradient(560px circle at var(--spot-x,50%) var(--spot-y,2
 <div class="quote"><div><div class="quote-mark">“</div><p>Good design is not just how it looks, but how clearly it communicates.</p><div class="signature">Dilshan</div></div><small>LET'S CREATE<br>SOMETHING GREAT<br>TOGETHER. ✦</small></div></div></section>
 <section class="contact wrap reveal" id="contact"><div class="contact-grid"><div><h2>Let's work<br>together <span>✦</span></h2><p>I'm open to creative projects and collaborations. Let's create something meaningful that makes a difference.</p><div class="avail"><b>➜</b> Available for freelance</div></div><div><a class="contact-link" href="mailto:dilshantech2023@gmail.com"><i class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.2 5.5A2.2 2.2 0 0 1 5.4 3.3h13.2a2.2 2.2 0 0 1 2.2 2.2v.6l-8.8 6.3a.1.1 0 0 1-.2 0L3.2 6.1v-.6Zm0 2.8 7.5 5.4a2.2 2.2 0 0 0 2.6 0l7.5-5.4v10.2a2.2 2.2 0 0 1-2.2 2.2H5.4a2.2 2.2 0 0 1-2.2-2.2V8.3Z"/></svg></i>dilshantech2023@gmail.com</a><a class="contact-link" href="https://wa.me/94740796784" target="_blank" rel="noopener"><i class="social-icon whatsapp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.04 2a9.94 9.94 0 0 0-8.55 15.01L2.1 22l5.13-1.34A9.94 9.94 0 1 0 12.04 2Zm0 18.1a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.05.8.82-2.97-.2-.31A8.1 8.1 0 1 1 12.04 20.1Zm4.45-6.07c-.24-.12-1.43-.7-1.65-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.31.98 2.47c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.15 1.51.09.46-.07 1.43-.58 1.63-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z"/></svg></i>WhatsApp / +94 74 079 6784</a><a class="contact-link" href="tel:+94758102825"><i class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 2.8c.5-.2 1.1 0 1.4.5l2 3.6c.3.5.2 1.1-.2 1.5L8 10.2a15.2 15.2 0 0 0 5.8 5.8l1.8-1.8c.4-.4 1-.5 1.5-.2l3.6 2c.5.3.7.9.5 1.4l-.8 3c-.2.6-.7 1-1.3 1C10 21.4 2.6 14 2.6 4.1c0-.6.4-1.1 1-1.3l3-.8Z"/></svg></i>Call / +94 75 810 2825</a><a class="contact-link" href="https://www.facebook.com/dilshan.kawisekara.2025" target="_blank" rel="noopener"><i class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8h3.4Z"/></svg></i>Facebook</a><a class="contact-link" href="https://www.facebook.com/profile.php?id=61582606891449" target="_blank" rel="noopener"><i class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8h3.4Z"/></svg></i>Facebook Page</a></div><div class="device"><div><strong>WE DESIGN<br><span>VISUAL</span><br>EXPERIENCES.</strong><small>CREATIVE PORTFOLIO / 2026</small></div></div></div></section>
 </main><footer class="wrap"><span>© 2026 DILSHAN KAWISEKARA — ALL RIGHTS RESERVED</span><span>DESIGNED WITH INTENT ✳</span><a class="back-top" href="#home" aria-label="Back to top">BACK TO TOP <span aria-hidden="true">↑</span></a></footer>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-box"><button class="close" id="close" aria-label="Close">×</button><div class="red-label">PROJECT / DETAILS</div><h3 id="modalTitle"></h3><div class="modal-gallery" id="modalGallery"></div><p id="modalDesc"></p><small class="red-label">PORTFOLIO CATEGORY · PROJECT SHOWCASE</small></div></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-box"><button class="close" id="close" aria-label="Close">×</button><div class="red-label">PROJECT / DETAILS</div><h3 id="modalTitle"></h3><div class="modal-gallery" id="modalGallery"></div><div class="viewer-controls" id="viewerControls" hidden><button type="button" id="viewerPrev" aria-label="Previous image">←</button><span id="viewerCount">01 / 01</span><button type="button" id="viewerNext" aria-label="Next image">→</button></div><p id="modalDesc"></p><small class="red-label">PORTFOLIO CATEGORY · PROJECT SHOWCASE</small></div></div>
 <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Short movie video player"><button class="video-close" id="videoClose" aria-label="Close video">×</button><div class="video-frame"><iframe id="shortMovieFrame" title="Edited short movie" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a class="video-watch-link" href="https://www.youtube.com/watch?v=q9cbGdhKyT4" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a></div>
 <script src="images.js?v=20261228-7"></script><script>
 const imageConfig=window.PORTFOLIO_IMAGES||{};const projectCards=[...document.querySelectorAll(".project")];projectCards.forEach((card,index)=>{const key=card.dataset.project||("project"+String(index+1).padStart(3,"0"));const urls=imageConfig[key]||[];if(urls.length){const art=card.querySelector(".art");art.classList.add("has-photo");const img=document.createElement("img");img.className="project-photo";img.src=urls[0];img.alt=card.dataset.title||"Portfolio project";img.loading="eager";img.decoding="async";img.onerror=()=>{img.remove();art.classList.remove("has-photo")};art.prepend(img)}});
@@ -213,7 +239,13 @@ document.querySelectorAll(".short-movie-card").forEach(card=>{card.addEventListe
 document.getElementById("videoClose").addEventListener("click",closeShortMovie);
 videoModal.addEventListener("click",e=>{if(e.target===videoModal)closeShortMovie()});
 
-const modal=document.getElementById("modal");projectCards.forEach(card=>card.addEventListener("click",()=>{document.getElementById("modalTitle").textContent=card.dataset.title;document.getElementById("modalDesc").textContent=card.dataset.desc;const urls=imageConfig[card.dataset.project]||[];const gallery=document.getElementById("modalGallery");gallery.replaceChildren();urls.forEach((url,i)=>{const img=document.createElement("img");img.src=url;img.alt=card.dataset.title+" image "+(i+1);img.loading="lazy";gallery.append(img)});modal.classList.add("open")}));function closeModal(){modal.classList.remove("open")}document.getElementById("close").addEventListener("click",closeModal);modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+const modal=document.getElementById("modal"),viewerGallery=document.getElementById("modalGallery"),viewerControls=document.getElementById("viewerControls"),viewerCount=document.getElementById("viewerCount");let viewerImages=[],viewerIndex=0;
+function renderViewer(){viewerGallery.replaceChildren();const url=viewerImages[viewerIndex];if(url){const img=document.createElement("img");img.src=url;img.alt=(document.getElementById("modalTitle").textContent||"Project")+" image "+(viewerIndex+1);img.loading="lazy";img.addEventListener("click",()=>img.classList.toggle("is-zoomed"));viewerGallery.append(img)}viewerControls.hidden=viewerImages.length<2;viewerCount.textContent=String(viewerIndex+1).padStart(2,"0")+" / "+String(viewerImages.length).padStart(2,"0")}
+function moveViewer(step){if(!viewerImages.length)return;viewerIndex=(viewerIndex+step+viewerImages.length)%viewerImages.length;renderViewer()}
+document.getElementById("viewerPrev").addEventListener("click",()=>moveViewer(-1));document.getElementById("viewerNext").addEventListener("click",()=>moveViewer(1));
+projectCards.forEach(card=>card.addEventListener("click",()=>{document.getElementById("modalTitle").textContent=card.dataset.title;document.getElementById("modalDesc").textContent=card.dataset.desc;viewerImages=imageConfig[card.dataset.project]||[];viewerIndex=0;renderViewer();modal.classList.add("open")}));
+function closeModal(){modal.classList.remove("open");viewerGallery.querySelectorAll(".is-zoomed").forEach(img=>img.classList.remove("is-zoomed"))}
+document.getElementById("close").addEventListener("click",closeModal);modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeShortMovie()}if(modal.classList.contains("open")&&e.key==="ArrowRight")moveViewer(1);if(modal.classList.contains("open")&&e.key==="ArrowLeft")moveViewer(-1)});
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
 document.getElementById("menu").addEventListener("click",()=>{const nav=document.getElementById("nav");nav.style.display=nav.style.display==="flex"?"none":"flex"});document.querySelectorAll("#nav a").forEach(a=>a.addEventListener("click",()=>{if(innerWidth<=560)document.getElementById("nav").style.display="none"}));
 
@@ -237,5 +269,17 @@ updateScrollProgress();
 if(window.matchMedia("(hover:hover) and (pointer:fine)").matches&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
 let ambienceFrame=0,spotX=50,spotY=24;
 document.addEventListener("pointermove",e=>{spotX=e.clientX/innerWidth*100;spotY=e.clientY/innerHeight*100;if(!ambienceFrame){ambienceFrame=requestAnimationFrame(()=>{document.documentElement.style.setProperty("--spot-x",spotX+"%");document.documentElement.style.setProperty("--spot-y",spotY+"%");ambienceFrame=0})}},{passive:true});
+}
+
+/* Intro runs once per browser tab session; never blocks reduced-motion users */
+const cinematicIntro=document.getElementById("cinematic-intro");
+if(cinematicIntro){
+const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+try{if(sessionStorage.getItem("portfolioIntroSeen")==="1"||reducedMotion){cinematicIntro.remove()}else{sessionStorage.setItem("portfolioIntroSeen","1");setTimeout(()=>{cinematicIntro.classList.add("is-leaving");setTimeout(()=>cinematicIntro.remove(),700)},1050)}}catch(e){setTimeout(()=>{cinematicIntro.classList.add("is-leaving");setTimeout(()=>cinematicIntro.remove(),700)},1050)}
+}
+/* Magnetic CTAs and restrained 3D card tilt — desktop pointer only */
+if(window.matchMedia("(hover:hover) and (pointer:fine)").matches&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+document.querySelectorAll(".navcta,.back-top,.section-title a").forEach(el=>{el.classList.add("magnetic");el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect(),dx=(e.clientX-r.left-r.width/2)/r.width,dy=(e.clientY-r.top-r.height/2)/r.height;el.style.transform="translate("+dx*7+"px,"+dy*5+"px)"});el.addEventListener("pointerleave",()=>{el.style.transform=""})});
+document.querySelectorAll(".project:not(.short-movie-card) .art").forEach(art=>{const card=art.closest(".project");card.addEventListener("pointermove",e=>{const r=art.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,rx=(.5-y)*5,ry=(x-.5)*7;card.classList.add("project-tilt-active");art.style.transform="perspective(850px) rotateX("+rx+"deg) rotateY("+ry+"deg) translateY(-3px)"});card.addEventListener("pointerleave",()=>{card.classList.remove("project-tilt-active");art.style.transform=""})});
 }
 </script></body></html>
