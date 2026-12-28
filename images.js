@@ -7,7 +7,7 @@ window.PORTFOLIO_IMAGES = {
     "https://i.ibb.co/wNSD6zsL/chanux-copy.jpg"
   ],
   project003: [],
-  project004: [],
+  project004: [\n    "https://i.ibb.co/cXSGnBQP/Whats-App-Image-2026-12-28-at-18-59-20.jpg"\n  ],
   project005: [],
   project006: [],
   project007: [
@@ -39,5 +39,14 @@ window.PORTFOLIO_IMAGES = {
   ],
   project016: [
     "https://i.ibb.co/sv848Qc4/i-JI2o-Ng-Nu-A-SD.jpg"
+  ],
+  project019: [
+    "https://i.ibb.co/JFHygSM5/Whats-App-Image-2026-12-28-at-18-59-49.jpg"
+  ],
+  project018: [
+    "https://i.ibb.co/dwCD8Yjd/ABHISMARANA-copy.jpg"
+  ],
+  project017: [
+    "https://i.ibb.co/NgYs4ypg/Whats-App-Image-2026-12-28-at-18-59-17.jpg"
   ]
 };
