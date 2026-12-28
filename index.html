@@ -85,6 +85,18 @@ html,body,body *{cursor:none!important}
 @media (hover:none),(pointer:coarse){#cursor-glow{display:none}}
 
 /* SOCIAL MEDIA POSTS — square 1080 × 1080 presentation, one post per card */
+/* RED GLOWING BORDER — SOCIAL MEDIA POST ARTWORK */
+.project[data-category="social"] .art{
+  border:1px solid rgba(255,35, sixty,0.9);
+  border:1px solid rgba(255,35,55,.82)!important;
+  box-shadow:inset 0 0 0 1px rgba(255,55,75,.16),0 0 10px rgba(215,25,45,.38),0 0 24px rgba(215,25,45,.18)!important;
+  transition:border-color .3s ease,box-shadow .3s ease,transform .35s ease;
+}
+.project[data-category="social"]:hover .art{
+  border-color:rgba(255,90,110,1)!important;
+  box-shadow:inset 0 0 0 1px rgba(255,95,115,.3),0 0 14px rgba(255,25,55,.58),0 0 34px rgba(215,25,45,.34)!important;
+}
+
 /* SOCIAL MEDIA POSTS — image-only cards, hide captions and descriptions */
 .project[data-category="social"] .project-info{display:none!important}
 
