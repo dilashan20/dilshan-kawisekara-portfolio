@@ -85,6 +85,12 @@ html,body,body *{cursor:none!important}
 @media (hover:none),(pointer:coarse){#cursor-glow{display:none}}
 
 /* SOCIAL MEDIA POSTS — square 1080 × 1080 presentation, one post per card */
+/* SOCIAL MEDIA POST LABELS — plain text, no info-card boxes */
+.project[data-category="social"] .project-info{margin-top:8px;padding:8px 2px 4px;border:0!important;border-bottom:0!important;border-radius:0!important;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
+.project[data-category="social"]:hover .project-info{background:transparent!important}
+.project[data-category="social"] .project-info h3{margin-bottom:4px}
+.project[data-category="social"] .project-info p{color:#999}
+
 .project[data-category="social"] .art{height:auto;aspect-ratio:1/1;min-height:0;background:#101010}
 .project[data-category="social"] .project-photo{width:100%;height:100%;object-fit:contain;object-position:center;background:#101010}
 @media(max-width:560px){.project[data-category="social"] .art{height:auto;aspect-ratio:1/1}}
