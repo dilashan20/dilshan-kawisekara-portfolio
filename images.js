@@ -10,7 +10,12 @@ window.PORTFOLIO_IMAGES = {
   project004: [
     "https://i.ibb.co/cXSGnBQP/Whats-App-Image-2026-12-28-at-18-59-20.jpg"
   ],
-  project005: [],
+  project005: [
+    "https://i.ibb.co/LzXkScVp/Whats-App-Image-2026-12-28-at-18-57-34.jpg"
+  ],
+  project020: [
+    "https://i.ibb.co/cXsw4PMT/Whats-App-Image-2026-12-28-at-18-57-33.jpg"
+  ],
   project006: [],
   project007: [
     "https://i.ibb.co/Y7LFhKLp/Whats-App-Image-2026-12-28-at-16-42-00.jpg"
