@@ -153,6 +153,10 @@ html,body,body *{cursor:none!important}
 .video-close{position:absolute;top:22px;right:28px;width:46px;height:46px;border:1px solid rgba(255,255,255,.3);border-radius:50%;background:rgba(20,20,20,.8);color:#fff;font-size:30px;cursor:pointer}
 @media(max-width:560px){.project-category[data-project-category="short-movies"] .grid{grid-template-columns:1fr}.video-modal{padding:12px}.video-close{top:10px;right:12px}}
 
+
+.video-watch-link{display:inline-flex;margin-top:14px;padding:10px 16px;border:1px solid rgba(255,55,75,.65);border-radius:999px;color:#fff;text-decoration:none;background:rgba(255,35,55,.1);font-size:13px;letter-spacing:.04em;transition:background .25s ease,box-shadow .25s ease}
+.video-watch-link:hover{background:rgba(255,35,55,.22);box-shadow:0 0 16px rgba(255,35,55,.28)}
+
 </style>
 </head>
 <body><div id="cursor-glow" aria-hidden="true"></div><div class="topline"></div>
@@ -182,13 +186,13 @@ html,body,body *{cursor:none!important}
 <section class="contact wrap reveal" id="contact"><div class="contact-grid"><div><h2>Let's work<br>together <span>✦</span></h2><p>I'm open to creative projects and collaborations. Let's create something meaningful that makes a difference.</p><div class="avail"><b>➜</b> Available for freelance</div></div><div><a class="contact-link" href="mailto:dilshantech2023@gmail.com"><i>✉</i>dilshantech2023@gmail.com</a><a class="contact-link" href="https://wa.me/94758102825" target="_blank" rel="noopener"><i>↗</i>WhatsApp / +94 75 810 2825</a><a class="contact-link" href="tel:+94758102825"><i>⌕</i>Call / +94 75 810 2825</a><a class="contact-link" href="https://www.facebook.com/dilshan.kawisekara.2025" target="_blank" rel="noopener"><i>f</i>Facebook</a></div><div class="device"><div><strong>WE DESIGN<br><span>VISUAL</span><br>EXPERIENCES.</strong><small>CREATIVE PORTFOLIO / 2026</small></div></div></div></section>
 </main><footer class="wrap"><span>© 2026 DILSHAN KAWISEKARA — ALL RIGHTS RESERVED</span><span>DESIGNED WITH INTENT ✳</span><a class="back-top" href="#home" aria-label="Back to top">BACK TO TOP <span aria-hidden="true">↑</span></a></footer>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-box"><button class="close" id="close" aria-label="Close">×</button><div class="red-label">PROJECT / DETAILS</div><h3 id="modalTitle"></h3><div class="modal-gallery" id="modalGallery"></div><p id="modalDesc"></p><small class="red-label">PORTFOLIO CATEGORY · PROJECT SHOWCASE</small></div></div>
-<div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Short movie video player"><button class="video-close" id="videoClose" aria-label="Close video">×</button><div class="video-frame"><iframe id="shortMovieFrame" title="Edited short movie" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>
+<div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Short movie video player"><button class="video-close" id="videoClose" aria-label="Close video">×</button><div class="video-frame"><iframe id="shortMovieFrame" title="Edited short movie" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><a class="video-watch-link" href="https://www.youtube.com/watch?v=q9cbGdhKyT4" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a></div>
 <script src="images.js?v=20261228-7"></script><script>
 const imageConfig=window.PORTFOLIO_IMAGES||{};const projectCards=[...document.querySelectorAll(".project")];projectCards.forEach((card,index)=>{const key=card.dataset.project||("project"+String(index+1).padStart(3,"0"));const urls=imageConfig[key]||[];if(urls.length){const art=card.querySelector(".art");art.classList.add("has-photo");const img=document.createElement("img");img.className="project-photo";img.src=urls[0];img.alt=card.dataset.title||"Portfolio project";img.loading="eager";img.decoding="async";img.onerror=()=>{img.remove();art.classList.remove("has-photo")};art.prepend(img)}});
 
 
 const videoModal=document.getElementById("videoModal"),shortMovieFrame=document.getElementById("shortMovieFrame");
-function openShortMovie(){shortMovieFrame.src="https://www.youtube-nocookie.com/embed/q9cbGdhKyT4?autoplay=1&rel=0";videoModal.classList.add("open")}
+function openShortMovie(){shortMovieFrame.src="https://www.youtube.com/embed/q9cbGdhKyT4?autoplay=1&rel=0";videoModal.classList.add("open")}
 function closeShortMovie(){videoModal.classList.remove("open");shortMovieFrame.src=""}
 document.querySelectorAll(".short-movie-card").forEach(card=>{card.addEventListener("click",openShortMovie);card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openShortMovie()}})});
 document.getElementById("videoClose").addEventListener("click",closeShortMovie);
