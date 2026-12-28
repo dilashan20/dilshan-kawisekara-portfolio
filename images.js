@@ -3,9 +3,11 @@
    all URLs appear in that project's popup gallery. */
 window.PORTFOLIO_IMAGES = {
   project001: [
-    // "https://your-image-host.com/branding-main.jpg",
-    // "https://your-image-host.com/branding-detail.jpg"
-  ],
+    "https://i.ibb.co/XrhVWD1d/Whats-App-Image-2026-12-28-at-16-41-03.jpg",
+    "https://i.ibb.co/Y7LFhKLp/Whats-App-Image-2026-12-28-at-16-42-00.jpg",
+    "https://i.ibb.co/Gvzw42s5/Whats-App-Image-2026-12-28-at-16-42-44.jpg",
+    "https://i.ibb.co/gZ4jdV9Z/Whats-App-Image-2026-12-28-at-16-44-22.jpg"
+  ]
   project002: [
     // "https://your-image-host.com/poster-01.jpg",
     // "https://your-image-host.com/poster-02.jpg"
