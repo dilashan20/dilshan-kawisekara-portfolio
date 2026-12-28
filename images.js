@@ -16,5 +16,17 @@ window.PORTFOLIO_IMAGES = {
   ],
   project009: [
     "https://i.ibb.co/gZ4jdV9Z/Whats-App-Image-2026-12-28-at-16-44-22.jpg"
+  ],
+  project010: [
+    "https://i.ibb.co/jkz03Nqq/chiken-Recovered-copy.jpg"
+  ],
+  project011: [
+    "https://i.ibb.co/0VfZWytZ/biriyani-smp-copy.jpg"
+  ],
+  project012: [
+    "https://i.ibb.co/gbz8jvKT/hot-buggr-copy.jpg"
+  ],
+  project013: [
+    "https://i.ibb.co/HZP2BYC/pizza-copy.jpg"
   ]
 };
