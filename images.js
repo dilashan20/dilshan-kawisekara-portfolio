@@ -33,5 +33,8 @@ window.PORTFOLIO_IMAGES = {
   ],
   project014: [
     "https://i.ibb.co/DfRq3zgM/abhismarana.jpg"
+  ],
+  project015: [
+    "https://i.ibb.co/2Gjr0VX/kmys46-KAKvw-HD.jpg"
   ]
 };
