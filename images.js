@@ -3,7 +3,9 @@ window.PORTFOLIO_IMAGES = {
   project001: [
     "https://i.ibb.co/XrhVWD1d/Whats-App-Image-2026-12-28-at-16-41-03.jpg"
   ],
-  project002: [],
+  project002: [
+    "https://i.ibb.co/wNSD6zsL/chanux-copy.jpg"
+  ],
   project003: [],
   project004: [],
   project005: [],
@@ -28,5 +30,8 @@ window.PORTFOLIO_IMAGES = {
   ],
   project013: [
     "https://i.ibb.co/HZP2BYC/pizza-copy.jpg"
+  ],
+  project014: [
+    "https://i.ibb.co/DfRq3zgM/abhismarana.jpg"
   ]
 };
