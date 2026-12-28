@@ -73,9 +73,19 @@ footer{color:#999}
 
 
 .back-top{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:12px 18px;border:1px solid rgba(255,90,110,.42);border-radius:999px;background:linear-gradient(135deg,rgba(215,25,45,.22),rgba(255,255,255,.055));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}.back-top span{font-size:16px;color:var(--red);transition:transform .25s ease}.back-top:hover{transform:translateY(-3px);border-color:rgba(255,90,110,.8);box-shadow:0 8px 28px rgba(215,25,45,.2)}.back-top:hover span{transform:translateY(-3px)}
+
+/* Red glowing custom cursor — desktop only */
+@media (hover:hover) and (pointer:fine){
+html,body,body *{cursor:none!important}
+#cursor-glow{position:fixed;left:0;top:0;width:11px;height:11px;border-radius:50%;background:#ff263f;box-shadow:0 0 7px 2px rgba(255,25,55,.9),0 0 18px 6px rgba(215,25,45,.55),0 0 34px 10px rgba(215,25,45,.25);pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .18s ease,height .18s ease,box-shadow .18s ease,opacity .18s ease;opacity:0}
+#cursor-glow.visible{opacity:1}
+#cursor-glow.hovering{width:17px;height:17px;box-shadow:0 0 9px 3px rgba(255,25,55,1),0 0 25px 9px rgba(215,25,45,.65),0 0 42px 14px rgba(215,25,45,.3)}
+#cursor-glow.clicking{width:8px;height:8px}
+}
+@media (hover:none),(pointer:coarse){#cursor-glow{display:none}}
 </style>
 </head>
-<body><div class="topline"></div>
+<body><div id="cursor-glow" aria-hidden="true"></div><div class="topline"></div>
 <header class="wrap"><a class="logo" href="#home">DILSHAN<span>.</span></a><nav id="nav"><a href="#work">Selected work</a><a href="#about">Education & skills</a><a href="#contact">Contact</a></nav><a class="navcta" href="#contact">Available for freelance ↗</a><button class="mobile-menu" id="menu" aria-label="Open navigation">☰</button></header>
 <main id="home">
 <section class="hero wrap"><div class="hero-top"><div><strong>Graphic Designer</strong><br>Creative Visuals / Sri Lanka</div><div>AVAILABLE FOR FREELANCE <strong>✦</strong></div></div>
@@ -103,4 +113,15 @@ const filters=document.querySelectorAll(".filter");filters.forEach(btn=>btn.addE
 const modal=document.getElementById("modal");projectCards.forEach(card=>card.addEventListener("click",()=>{document.getElementById("modalTitle").textContent=card.dataset.title;document.getElementById("modalDesc").textContent=card.dataset.desc;const index=projectCards.indexOf(card);const urls=imageConfig["project"+String(index+1).padStart(3,"0")]||[];const gallery=document.getElementById("modalGallery");gallery.replaceChildren();urls.forEach((url,i)=>{const img=document.createElement("img");img.src=url;img.alt=card.dataset.title+" image "+(i+1);img.loading="lazy";gallery.append(img)});modal.classList.add("open")}));function closeModal(){modal.classList.remove("open")}document.getElementById("close").addEventListener("click",closeModal);modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
 document.getElementById("menu").addEventListener("click",()=>{const nav=document.getElementById("nav");nav.style.display=nav.style.display==="flex"?"none":"flex"});document.querySelectorAll("#nav a").forEach(a=>a.addEventListener("click",()=>{if(innerWidth<=560)document.getElementById("nav").style.display="none"}));
+
+const glowCursor=document.getElementById("cursor-glow");
+if(glowCursor&&window.matchMedia("(hover:hover) and (pointer:fine)").matches){
+let cursorFrame=0,lastX=0,lastY=0;
+document.addEventListener("pointermove",e=>{lastX=e.clientX;lastY=e.clientY;if(!cursorFrame){cursorFrame=requestAnimationFrame(()=>{glowCursor.style.left=lastX+"px";glowCursor.style.top=lastY+"px";glowCursor.classList.add("visible");cursorFrame=0})}},{passive:true});
+document.addEventListener("pointerover",e=>{if(e.target.closest("a,button,.project,.filter,[role='button']"))glowCursor.classList.add("hovering");else glowCursor.classList.remove("hovering")});
+document.addEventListener("pointerdown",()=>glowCursor.classList.add("clicking"));
+document.addEventListener("pointerup",()=>glowCursor.classList.remove("clicking"));
+document.addEventListener("pointerleave",()=>glowCursor.classList.remove("visible"));
+document.addEventListener("pointerenter",()=>glowCursor.classList.add("visible"));
+}
 </script></body></html>
