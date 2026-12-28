@@ -192,7 +192,7 @@ const imageConfig=window.PORTFOLIO_IMAGES||{};const projectCards=[...document.qu
 
 
 const videoModal=document.getElementById("videoModal"),shortMovieFrame=document.getElementById("shortMovieFrame");
-function openShortMovie(){shortMovieFrame.src="https://www.youtube.com/embed/q9cbGdhKyT4?autoplay=1&rel=0";videoModal.classList.add("open")}
+function openShortMovie(){const youtubeUrl="https://www.youtube.com/watch?v=q9cbGdhKyT4";const opened=window.open(youtubeUrl,"_blank","noopener,noreferrer");if(!opened)window.location.href=youtubeUrl}
 function closeShortMovie(){videoModal.classList.remove("open");shortMovieFrame.src=""}
 document.querySelectorAll(".short-movie-card").forEach(card=>{card.addEventListener("click",openShortMovie);card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openShortMovie()}})});
 document.getElementById("videoClose").addEventListener("click",closeShortMovie);
