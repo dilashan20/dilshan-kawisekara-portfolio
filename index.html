@@ -357,4 +357,5 @@ const originals=new WeakMap();let current="en";
 function apply(lang){current=lang;document.documentElement.lang=lang==="si"?"si":"en";const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode()){if(!originals.has(node))originals.set(node,node.nodeValue);const original=originals.get(node),trim=original.trim();if(lang==="si"&&translations[trim])node.nodeValue=original.replace(trim,translations[trim]);else node.nodeValue=original;}document.querySelectorAll(".lang-option").forEach(b=>{const active=b.dataset.lang===lang;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active))});try{localStorage.setItem("portfolio-language",lang)}catch(e){}}
 document.querySelectorAll(".lang-option").forEach(b=>b.addEventListener("click",()=>apply(b.dataset.lang)));let saved="en";try{saved=localStorage.getItem("portfolio-language")||"en"}catch(e){}apply(saved==="si"?"si":"en");
 })();
-</script></body></html>
+</script><!-- deployment refresh 2026-12-29 -->
+</body></html>
